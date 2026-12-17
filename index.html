@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <title>Retro Bowl</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000000;
+            color: #cccccc;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gm4html5_div_class {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000000;
+        }
+
+        canvas {
+            display: block;
+            margin: auto;
+            padding: 0;
+            border: 0;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            touch-action: none;
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        :-webkit-full-screen #canvas,
+        :fullscreen #canvas {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="gm4html5_div_class" id="gm4html5_div_id">
+
+        <img
+            src="html5game/splash.png"
+            id="GM4HTML5_loadingscreen"
+            alt="Loading..."
+            style="display:none;"
+        >
+
+        <canvas id="canvas" width="853" height="480">
+            Tu navegador no soporta HTML5 Canvas.
+        </canvas>
+
+    </div>
+
+    <!-- Archivo principal del juego -->
+    <script src="html5game/RetroBowl.js"></script>
+
+    <!-- Inicialización de GameMaker -->
+    <script>
+        (function() {
+
+            function fin(ok) {
+                window.PokiSDK_OK = ok;
+
+                if (typeof GameMaker_Init === "function") {
+                    GameMaker_Init();
+                } else {
+                    console.error(
+                        "No se encontró GameMaker_Init. Revisa RetroBowl.js."
+                    );
+                }
+            }
+
+            window.addEventListener("load", function() {
+
+                window.PokiSDK_loadState = 0;
+
+                if (window.PokiSDK) {
+
+                    PokiSDK.init()
+                        .then(function() {
+                            fin(true);
+                        })
+                        .catch(function() {
+                            fin(false);
+                        });
+
+                } else {
+
+                    window.PokiSDK = null;
+                    fin(false);
+
+                }
+
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
